@@ -1,0 +1,43 @@
+cabal-version:      3.0
+name:               aoc2026
+version:            0.1.0.0
+synopsis:           Advent of Code 2026 solutions
+license:            BSD-3-Clause
+author:             Angelo Genovese
+maintainer:         angelo@dnastack.com
+category:           AdventOfCodePuzzle
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+    build-depends:    base ^>=4.20.2.0, containers
+
+-- Each day is a module under src/ exporting `main :: IO ()`.
+-- To add a day: create src/DayNN.hs, list it here, and register it in src/Registry.hs.
+library
+    import:           shared
+    hs-source-dirs:   src
+    exposed-modules:  Registry
+                      Day01
+                      Day02
+                      Day03
+                      Day04
+
+executable aoc
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          Main.hs
+    build-depends:    aoc2026
+
+test-suite spec
+    import:             shared
+    type:               exitcode-stdio-1.0
+    hs-source-dirs:     test
+    main-is:            Spec.hs
+    other-modules:      Day01Spec
+                        Day02Spec
+                        Day03Spec
+                        Day04Spec
+    build-depends:      aoc2026, hspec
+    build-tool-depends: hspec-discover:hspec-discover
